@@ -54,9 +54,9 @@ title('Rectangular window: passband edge (\delta_p = 0.1)');
 midway = (wp_over_pi_pass + ws_over_pi)/2;
 
 if abs(midway - w_c/pi) < 1e-3          % within a tolerance 
-    fprintf('The cutoff is midway between the passband and stopband edges.\n');
+    fprintf('The cutoff is midway between the passband and stopband edges');
 else
-    fprintf('The cutoff is not midway between the passband and stopband edges.\n');
+    fprintf('The cutoff is not midway between the passband and stopband edges');
 end
 
 %% Function to measure pass band and stop band edges 
