@@ -14,6 +14,23 @@ function hh = dtmfdesign(fb, L, fs)
 %  Section 4.1 - Simple Bandpass Filter Design
 %  Group 7
 
-% TODO: Build each column as h[n] = beta*cos(2*pi*fb*n/fs), 0 <= n <= L-1
-% TODO: Choose beta for each filter so that max|H(e^jw)| = 1 (Part 4.1(a))
-% TODO: Return hh as an L x length(fb) matrix (L x 8 for the DTMF bank)
+% Initialize L x 8 matrix for DTMF filters
+hh = zeros(L, length(fb));
+% 8 betas (one for each cenering freq)
+beta = zeros(1, length(fb));
+% flip n to be a column vector
+n = (0:L-1)';
+
+for nn = 1:length(fb)
+   
+    h_nobeta = cos((2*pi*fb(nn).*n) / fs);
+    H_nobeta = freekz(h_nobeta, 1, 1024);
+    
+    % Numerical approach for scaling
+    peak = max(abs(H_nobeta));
+    beta(nn) = 1 / peak;
+    
+    h = beta(nn) .* h_nobeta;
+    hh(:, nn) = h;
+end
+
