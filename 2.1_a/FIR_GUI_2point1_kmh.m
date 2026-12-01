@@ -32,19 +32,34 @@ fprintf('Measured passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi_pass);
 
 %% Pass / block check for stop band
 % same tolerance d and table T
+
 idx_s = find(T.("Near_0 (block)") == "no", 1, 'last');  % last row that is not blocked
 ws_over_pi = T.w_over_pi(idx_s + 1);                    % next row: stopband starts
 fprintf('Measured stopband edge: ws = %.4f*pi rad/sample\n', ws_over_pi);
 
 %% Plots
+% The plot shows the magnitude response for the rectangular-window lowpass 
+% filter (M = 30, wc = 0.4π). The passband edge was measured as ωp ≈ 0.3702π 
+% and the stopband edge as ωs ≈ 0.4297π, giving a transition width of 
+% Δω ≈ 0.0595π. 
+
 figure;
 plot(w/pi, H_mag); hold on; grid on;
 yline(1.1, '--r'); yline(0.9, '--r');       % 1 ± 0.1 band
-
+yline(0.1, '--m');                          % stopband limit
 xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
 title('Rectangular window: passband edge (\delta_p = 0.1)');
 
-%% Function to measure pass band edge 
+%% Question (e): is the cutoff frequency halfway between wp and ws?
+midway = (wp_over_pi_pass + ws_over_pi)/2;
+
+if abs(midway - w_c/pi) < 1e-3          % within a tolerance 
+    fprintf('The cutoff is midway between the passband and stopband edges.\n');
+else
+    fprintf('The cutoff is not midway between the passband and stopband edges.\n');
+end
+
+%% Function to measure pass band and stop band edges 
 function T = checkNearZeroOrOne(w, H_mag, param)
 w     = w(:);                     % column vectors
 H_mag = H_mag(:);
@@ -60,4 +75,5 @@ NearOne  = labels(isOne + 1)';
 T = table(w/pi, H_mag, NearZero, NearOne, ...
     'VariableNames', {'w_over_pi', 'H_mag', 'Near_0 (block)', 'Near_1 (pass)'});
 end
+
 
