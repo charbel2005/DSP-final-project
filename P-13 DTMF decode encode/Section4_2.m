@@ -8,7 +8,7 @@
 clear; close all; clc;
 
 fs = 8000;                                      % sampling rate (Hz)
-L  = 80;                                        % BPF length
+L  = 90;                                        % BPF length (determined in 4_1)
 fb = [697 770 852 941 1209 1336 1477 1633];     % 4 row tones, then 4 column tones
 keys = ['1','2','3','A';
         '4','5','6','B';
