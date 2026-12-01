@@ -1,14 +1,14 @@
-%  Final Project: FIR Filter Design - Section 2.1: Design Two Lowpass Filters
+%%  Final Project: FIR Filter Design - Section 2.1: Design Two Lowpass Filters
 
 %% Setup: get the filter coefficients
 % Export the filters from filterDesigner, name them rect
 % (Rectangular) and rect (Hamming) in the workspace before running this.
 
 % Frequency response on a very fine grid (this is what makes zooming precise)
-ww = 0 : pi/20000 : pi;          % omega-hat from 0 to pi
-Hr = abs(freqz(rect, 1, ww));      % |H| for rectangular  (or freekz(rect,1,ww))
-Hh = abs(freqz(ham, 1, ww));      % |H| for Hamming      (or freekz(ham,1,ww))
-wn = ww/pi;                      % x-axis in units of pi (0.37 means 0.37*pi)
+ww = 0 : pi/20000 : pi; % omega-hat from 0 to pi
+Hr = abs(freqz(rect, 1, ww)); % |H| for rectangular  (or freekz(rect,1,ww))
+Hh = abs(freqz(ham, 1, ww)); % |H| for Hamming      (or freekz(ham,1,ww))
+wn = ww/pi; % x-axis in units of pi (0.37 means 0.37*pi)
 
 % Overview plot of both filters
 figure(1); clf
@@ -49,7 +49,7 @@ ws_r = ww(i);
 figure(3); clf
 hl = plot(wn, Hr, 'LineWidth', 1.5); grid on; hold on
 yline(ds, 'r--', '\delta_s');
-axis([0.40 0.55 0 0.15])                    % zoom on the stopband edge
+axis([0.40 0.55 0 0.15]) % zoom on the stopband edge
 xlabel('\omega / \pi'); ylabel('|H|')
 title('2.1(b) Rectangular: stopband edge (\delta_s = 0.1)')
 try, datatip(hl, wn(i), Hr(i)); end
@@ -68,7 +68,7 @@ figure(4); clf
 hl = plot(wn, Hh, 'LineWidth', 1.5); grid on; hold on
 yline(1 + dp, 'r--', '1 + \delta_p');
 yline(1 - dp, 'r--', '1 - \delta_p');
-axis([0.28 0.32 0.98 1.02])                 % zoom on the passband edge
+axis([0.28 0.32 0.98 1.02]) % zoom on the passband edge
 xlabel('\omega / \pi'); ylabel('|H|')
 title('2.1(c) Hamming: passband edge (\delta_p = 0.01)')
 try, datatip(hl, wn(i), Hh(i)); end
@@ -86,7 +86,7 @@ ws_h = ww(i);
 figure(5); clf
 hl = plot(wn, Hh, 'LineWidth', 1.5); grid on; hold on
 yline(ds, 'r--', '\delta_s');
-axis([0.48 0.52 0 0.02])                    % zoom on the stopband edge
+axis([0.48 0.52 0 0.02]) % zoom on the stopband edge
 xlabel('\omega / \pi'); ylabel('|H|')
 title('2.1(d) Hamming: stopband edge (\delta_s = 0.01)')
 try, datatip(hl, wn(i), Hh(i)); end
