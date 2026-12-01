@@ -1,4 +1,5 @@
-%% Lab 2.1a - Designing rectangular windowed filter
+%% Lab 2.1a and 2.1b - Designing rectangular windowed filter - Measuring 
+... stop band and pass band edges 
 clear; clc; close all;
 
 %% Filter specs
@@ -15,23 +16,31 @@ h_d_n(nsh==0) = w_c/pi;           % fix the divide by zero
 
 %% Frequency response
 w = linspace(0, pi, 10000);       % test frequency vector
-H = freekz(h_d_n, 1, w);          % complex response (or freqz)
+H = freekz(h_d_n, 1, w);          % complex response 
 H_mag = abs(H);                   % magnitude |H|
 
-%% Pass / block check
+%% Pass / block check for pass band
 d = 0.1;                          % tolerance
 
 T = checkNearZeroOrOne(w, H_mag, 0.1);
-idx = find(T.("Near_1 (pass)") == "no", 1);   % first row that fails
-wp_over_pi = T.w_over_pi(idx - 1);         % last row that passes
+idx_p = find(T.("Near_1 (pass)") == "no", 1);   % first row that fails for 
+                                                    ... the passband 
+wp_over_pi_pass = T.w_over_pi(idx_p - 1);         % last row that passes for 
+                                                    ... the passband
 
-fprintf('Measured passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi);
+fprintf('Measured passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi_pass);
 
+%% Pass / block check for stop band
+% same tolerance d and table T
+idx_s = find(T.("Near_0 (block)") == "no", 1, 'last');  % last row that is not blocked
+ws_over_pi = T.w_over_pi(idx_s + 1);                    % next row: stopband starts
+fprintf('Measured stopband edge: ws = %.4f*pi rad/sample\n', ws_over_pi);
 
 %% Plots
 figure;
 plot(w/pi, H_mag); hold on; grid on;
-yline(1.1, '--r'); yline(0.9, '--r');                       % 1 ± 0.1 band
+yline(1.1, '--r'); yline(0.9, '--r');       % 1 ± 0.1 band
+
 xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
 title('Rectangular window: passband edge (\delta_p = 0.1)');
 
