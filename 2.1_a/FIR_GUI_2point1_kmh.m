@@ -1,0 +1,54 @@
+%% Lab 2.1a - Designing rectangular windowed filter
+clear; clc; close all;
+
+%% Filter specs
+M   = 30;            % filter order
+w_c = 0.4*pi;        % cutoff freq  (check: handout said 0.5*pi?)
+n   = 0:M;           % "n index" vector
+nsh = n - M/2;       % shifted index, centers the sinc
+
+%% Filter coefficients
+h_d_n = sin(w_c*nsh)./(pi*nsh);   % ideal coefficients
+h_d_n(nsh==0) = w_c/pi;           % fix the divide by zero
+
+% rectangular window: h_d_n alone is the filter
+
+%% Frequency response
+w = linspace(0, pi, 10000);       % test frequency vector
+H = freekz(h_d_n, 1, w);          % complex response (or freqz)
+H_mag = abs(H);                   % magnitude |H|
+
+%% Pass / block check
+d = 0.1;                          % tolerance
+
+T = checkNearZeroOrOne(w, H_mag, 0.1);
+idx = find(T.("Near_1 (pass)") == "no", 1);   % first row that fails
+wp_over_pi = T.w_over_pi(idx - 1);         % last row that passes
+
+fprintf('Measured passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi);
+
+
+%% Plots
+figure;
+plot(w/pi, H_mag); hold on; grid on;
+yline(1.1, '--r'); yline(0.9, '--r');                       % 1 ± 0.1 band
+xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
+title('Rectangular window: passband edge (\delta_p = 0.1)');
+
+%% Function to measure pass band edge 
+function T = checkNearZeroOrOne(w, H_mag, param)
+w     = w(:);                     % column vectors
+H_mag = H_mag(:);
+
+isZero = H_mag < param;           % blocked
+isOne  = abs(H_mag - 1) < param;  % passed
+
+labels   = ["no", "yes"];
+NearZero = labels(isZero + 1)';
+NearOne  = labels(isOne + 1)';
+
+% storing the yes or no for if the var is near zero or one respectively 
+T = table(w/pi, H_mag, NearZero, NearOne, ...
+    'VariableNames', {'w_over_pi', 'H_mag', 'Near_0 (block)', 'Near_1 (pass)'});
+end
+
