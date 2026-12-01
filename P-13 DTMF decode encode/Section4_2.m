@@ -18,7 +18,8 @@ keys = ['1','2','3','A';
 % Filter bank from Section 4.1: L x 8 matrix, column k = BPF centered at fb(k)
 hh = dtmfdesign(fb, L, fs);
 
-%% Parts (a)-(c) - Test dtmfscore on a single DTMF tone
+%% Part (a) - Complete dtmfscore and test it on a DTMF tone
+% dtmfscore filters x[n] with one BPF and returns a 1/0 score.
 % Test key "5" = row tone 770 Hz + column tone 1336 Hz, 0.20 s long
 testKey = '5';
 [r, c]  = find(keys == testKey);
@@ -59,7 +60,38 @@ for kr = 1:4
                 sprintf('%d ', s16), status);
     end
 end
-fprintf('  %d / 16 keys detected correctly\n', nPass);
+fprintf('  %d / 16 keys detected correctly\n\n', nPass);
+
+%% Part (b) - Scoring rule: score = 1 if max|y[n]| >= 0.59
+% Same steps as inside dtmfscore, written out so the max|y[n]| value behind
+% each score is visible.
+xs = xx*(2/max(abs(xx)));                       % scaling from part (c)
+fprintf('Part (b): max|y[n]| for key "%s" vs threshold 0.59\n', testKey);
+for k = 1:8
+    yy   = conv(xs, hh(:,k));                   % filter with BPF k
+    ymax = max(abs(yy));
+    scB  = double(ymax >= 0.59);                % scoring rule
+    fprintf('  %4d Hz BPF: max|y| = %.2f  ->  score %d\n', fb(k), ymax, scB);
+end
+fprintf('\n');
+
+%% Part (c) - Scaling the input to [-2,+2]
+% dtmfscore rescales x[n] with  xx = xx*(2/max(abs(xx)))  so the result does
+% not depend on how loud the input tone is.
+xLoud = 5*xx;                                   % same key, 5x louder
+xLoudScaled = xLoud*(2/max(abs(xLoud)));
+fprintf('Part (c): input scaling (key "%s" played 5x louder)\n', testKey);
+fprintf('  before scaling: max|x[n]| = %.2f\n', max(abs(xLoud)));
+fprintf('  after scaling:  max|x[n]| = %.2f\n', max(abs(xLoudScaled)));
+
+% Same key at very different amplitudes gives the same scores
+for gain = [0.1 1 10]
+    scC = zeros(1, 8);
+    for k = 1:8
+        scC(k) = dtmfscore(gain*xx, hh(:,k));
+    end
+    fprintf('  input x %5.1f: scores [%s]\n', gain, sprintf('%d ', scC));
+end
 
 %% Part (d) - Why max|H(e^jw)| must equal one
 % Scaling x[n] to [-2,+2] makes each of the two sinusoids in a DTMF tone
