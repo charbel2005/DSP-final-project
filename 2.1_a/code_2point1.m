@@ -1,5 +1,5 @@
-%% Lab 2.1a and 2.1b - Designing rectangular windowed filter - Measuring 
-... stop band and pass band edges 
+%% 2.1a, 2.1b, 2.1c, 2.1d, 2.1e, - Designing rectangular and Hamming 
+% windowed filter - Measuring stop band and pass band edges 
 clear; clc; close all;
 
 %% Filter specs
