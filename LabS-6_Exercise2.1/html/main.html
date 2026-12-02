@@ -1,0 +1,392 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>main</title>
+<meta name="generator" content="MATLAB 26.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-02">
+<meta name="DC.source" content="main.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">Lab S-6:2.1 Design Two Lowpass Filters windowed filter - Measuring stop</a>
+</li>
+<li>
+<a href="#2">2.1 Setup: filter specs</a>
+</li>
+<li>
+<a href="#3">2.1 Setup: ideal (rectangular window) filter coefficients</a>
+</li>
+<li>
+<a href="#4">2.1 Setup: frequency response of the rectangular window filter</a>
+</li>
+<li>
+<a href="#5">2.1(a) Rectangular window: passband edge (delta_p = 0.1)</a>
+</li>
+<li>
+<a href="#6">2.1(b) Rectangular window: stopband edge (delta = 0.1)</a>
+</li>
+<li>
+<a href="#7">2.1(a)-(b) Plot: rectangular window passband and stopband edges</a>
+</li>
+<li>
+<a href="#8">2.1(c)-(d) Setup: Hamming window filter</a>
+</li>
+<li>
+<a href="#9">2.1(c) Hamming window: passband edge (delta_p = 0.01)</a>
+</li>
+<li>
+<a href="#10">2.1(d) Hamming window: stopband edge (delta = 0.01)</a>
+</li>
+<li>
+<a href="#11">2.1(c)-(d) Plot: Hamming window passband and stopband edges</a>
+</li>
+<li>
+<a href="#12">2.1(e) Is the cutoff frequency halfway between wp and ws?</a>
+</li>
+<li>
+<a href="#13">Local function: measure passband and stopband edges</a>
+</li>
+</ul>
+</div>
+<h2 id="1">Lab S-6:2.1 Design Two Lowpass Filters windowed filter - Measuring stop</h2>
+<p>band and pass band edges</p>
+<pre class="codeinput">clear; clc; close <span class="string">all</span>;
+</pre>
+<h2 id="2">2.1 Setup: filter specs</h2>
+<pre class="codeinput">M   = 30;            <span class="comment">% filter order</span>
+w_c = 0.4*pi;        <span class="comment">% cutoff freq</span>
+n   = 0:M;           <span class="comment">% "n index" vector</span>
+nsh = n - M/2;       <span class="comment">% shifted index, centers the sinc</span>
+</pre>
+<h2 id="3">2.1 Setup: ideal (rectangular window) filter coefficients</h2>
+<pre class="codeinput">h_d_n = sin(w_c*nsh)./(pi*nsh);   <span class="comment">% ideal coefficients</span>
+h_d_n(nsh==0) = w_c/pi;           <span class="comment">% fix the divide by zero</span>
+
+<span class="comment">% rectangular window: h_d_n alone is the filter</span>
+</pre>
+<h2 id="4">2.1 Setup: frequency response of the rectangular window filter</h2>
+<pre class="codeinput">w = linspace(0, pi, 10000);       <span class="comment">% test frequency vector</span>
+H = freqz(h_d_n, 1, w);          <span class="comment">% complex response</span>
+H_mag = abs(H);                   <span class="comment">% magnitude |H|</span>
+</pre>
+<h2 id="5">2.1(a) Rectangular window: passband edge (delta_p = 0.1)</h2>
+<pre class="codeinput">d = 0.1;                          <span class="comment">% tolerance</span>
+
+T = checkNearZeroOrOne(w, H_mag, d);
+idx_p = find(T.(<span class="string">"Near_1 (pass)"</span>) == <span class="string">"no"</span>, 1);   <span class="comment">% first row that fails for</span>
+                                                    <span class="keyword">...</span><span class="comment"> the passband</span>
+wp_over_pi_pass = T.w_over_pi(idx_p - 1);         <span class="comment">% last row that passes for</span>
+                                                    <span class="keyword">...</span><span class="comment"> the passband</span>
+
+fprintf(<span class="string">'Measured passband edge: wp = %.4f*pi rad/sample\n'</span>, wp_over_pi_pass);
+</pre>
+<h2 id="6">2.1(b) Rectangular window: stopband edge (delta = 0.1)</h2>
+<p>same tolerance d and table T</p>
+<pre class="codeinput">idx_s = find(T.(<span class="string">"Near_0 (block)"</span>) == <span class="string">"no"</span>, 1, <span class="string">'last'</span>);  <span class="comment">% last row that is not blocked</span>
+ws_over_pi = T.w_over_pi(idx_s + 1);                    <span class="comment">% next row: stopband starts</span>
+fprintf(<span class="string">'Measured stopband edge: ws = %.4f*pi rad/sample\n'</span>, ws_over_pi);
+</pre>
+<pre class="codeoutput">Measured stopband edge: ws = 0.4297*pi rad/sample
+</pre>
+<h2 id="7">2.1(a)-(b) Plot: rectangular window passband and stopband edges</h2>
+<p>The plot shows the magnitude response for the rectangular-window lowpass filter (M = 30, wc = 0.4π). The passband edge was measured as ωp &asymp; 0.3702π and the stopband edge as ωs &asymp; 0.4297π, giving a transition width of Δω &asymp; 0.0595π.</p>
+<pre class="codeinput">figure;
+plot(w/pi, H_mag); hold <span class="string">on</span>; grid <span class="string">on</span>;
+yline(1.1, <span class="string">'--r'</span>); yline(0.9, <span class="string">'--r'</span>);       <span class="comment">% 1 &plusmn; 0.1 band</span>
+yline(0.1, <span class="string">'--m'</span>);                          <span class="comment">% stopband limit</span>
+xline(wp_over_pi_pass, <span class="string">':k'</span>, <span class="string">'\omega_p'</span>); xline(ws_over_pi, <span class="string">':k'</span>, <span class="string">'\omega_s'</span>);  <span class="comment">% measured edges</span>
+xlabel(<span class="string">'\omega / \pi'</span>); ylabel(<span class="string">'|H(e^{j\omega})|'</span>);
+title(<span class="string">'Rectangular window: passband and stopband edges (\delta = 0.1)'</span>);
+</pre>
+<img vspace="5" hspace="5" src="main_01.png" alt=""> <h2 id="8">2.1(c)-(d) Setup: Hamming window filter</h2>
+<pre class="codeinput">ham = 0.54 - 0.46*cos(2*pi*n/M);  <span class="comment">% Hamming window, length M+1</span>
+h_ham_n = h_d_n .* ham;           <span class="comment">% windowed coefficients</span>
+
+H_ham = freqz(h_ham_n, 1, w);    <span class="comment">% complex response</span>
+H_mag_h = abs(H_ham);             <span class="comment">% magnitude |H|</span>
+</pre>
+<h2 id="9">2.1(c) Hamming window: passband edge (delta_p = 0.01)</h2>
+<pre class="codeinput">d_h = 0.01;                       <span class="comment">% tolerance</span>
+
+T_h = checkNearZeroOrOne(w, H_mag_h, d_h);
+idx_p_h = find(T_h.(<span class="string">"Near_1 (pass)"</span>) == <span class="string">"no"</span>, 1);   <span class="comment">% first row that fails for</span>
+                                                        <span class="keyword">...</span><span class="comment"> the passband</span>
+wp_over_pi_ham = T_h.w_over_pi(idx_p_h - 1);          <span class="comment">% last row that passes for</span>
+                                                        <span class="keyword">...</span><span class="comment"> the passband</span>
+
+fprintf(<span class="string">'Measured Hamming passband edge: wp = %.4f*pi rad/sample\n'</span>, wp_over_pi_ham);
+</pre>
+<pre class="codeoutput">Measured Hamming passband edge: wp = 0.3007*pi rad/sample
+</pre>
+<h2 id="10">2.1(d) Hamming window: stopband edge (delta = 0.01)</h2>
+<p>same tolerance d_h and table T_h</p>
+<pre class="codeinput">idx_s_h = find(T_h.(<span class="string">"Near_0 (block)"</span>) == <span class="string">"no"</span>, 1, <span class="string">'last'</span>);  <span class="comment">% last row that is not blocked</span>
+ws_over_pi_ham = T_h.w_over_pi(idx_s_h + 1);                <span class="comment">% next row: stopband starts</span>
+fprintf(<span class="string">'Measured Hamming stopband edge: ws = %.4f*pi rad/sample\n'</span>, ws_over_pi_ham);
+</pre>
+<pre class="codeoutput">Measured Hamming stopband edge: ws = 0.4993*pi rad/sample
+</pre>
+<h2 id="11">2.1(c)-(d) Plot: Hamming window passband and stopband edges</h2>
+<p>The plot shows the magnitude response for the Hamming-window lowpass filter (M = 30, wc = 0.4π). The passband edge was measured as ωp &asymp; 0.3007π and the stopband edge as ωs &asymp; 0.4993π, giving a transition width of Δω &asymp; 0.1986π.</p>
+<pre class="codeinput">figure;
+plot(w/pi, H_mag_h); hold <span class="string">on</span>; grid <span class="string">on</span>;
+yline(1.01, <span class="string">'--r'</span>); yline(0.99, <span class="string">'--r'</span>);     <span class="comment">% 1 &plusmn; 0.01 band</span>
+yline(0.01, <span class="string">'--m'</span>);                         <span class="comment">% stopband limit</span>
+xline(wp_over_pi_ham, <span class="string">':k'</span>, <span class="string">'\omega_p'</span>); xline(ws_over_pi_ham, <span class="string">':k'</span>, <span class="string">'\omega_s'</span>);  <span class="comment">% measured edges</span>
+xlabel(<span class="string">'\omega / \pi'</span>); ylabel(<span class="string">'|H(e^{j\omega})|'</span>);
+title(<span class="string">'Hamming window: passband and stopband edges (\delta = 0.01)'</span>);
+</pre>
+<img vspace="5" hspace="5" src="main_02.png" alt=""> <h2 id="12">2.1(e) Is the cutoff frequency halfway between wp and ws?</h2>
+<pre class="codeinput">midway = (wp_over_pi_pass + ws_over_pi)/2;
+
+<span class="keyword">if</span> abs(midway - w_c/pi) &lt; 1e-3          <span class="comment">% within a tolerance</span>
+    fprintf(<span class="string">'Rectangular: the cutoff is midway between the passband and stopband edges\n'</span>);
+<span class="keyword">else</span>
+    fprintf(<span class="string">'Rectangular: the cutoff is not midway between the passband and stopband edges\n'</span>);
+<span class="keyword">end</span>
+
+<span class="comment">% same check for the Hamming window</span>
+midway_h = (wp_over_pi_ham + ws_over_pi_ham)/2;
+
+<span class="keyword">if</span> abs(midway_h - w_c/pi) &lt; 1e-3        <span class="comment">% within a tolerance</span>
+    fprintf(<span class="string">'Hamming: the cutoff is midway between the passband and stopband edges\n'</span>);
+<span class="keyword">else</span>
+    fprintf(<span class="string">'Hamming: the cutoff is not midway between the passband and stopband edges\n'</span>);
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">Rectangular: the cutoff is midway between the passband and stopband edges
+Hamming: the cutoff is midway between the passband and stopband edges
+</pre>
+<h2 id="13">Local function: measure passband and stopband edges</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> T = checkNearZeroOrOne(w, H_mag, param)
+w     = w(:);                     <span class="comment">% column vectors</span>
+H_mag = H_mag(:);
+
+isZero = H_mag &lt; param;           <span class="comment">% blocked</span>
+isOne  = abs(H_mag - 1) &lt; param;  <span class="comment">% passed</span>
+
+labels   = [<span class="string">"no"</span>, <span class="string">"yes"</span>];
+NearZero = labels(isZero + 1)';
+NearOne  = labels(isOne + 1)';
+
+<span class="comment">% storing the yes or no for if the var is near zero or one respectively</span>
+T = table(w/pi, H_mag, NearZero, NearOne, <span class="keyword">...</span>
+    <span class="string">'VariableNames'</span>, {<span class="string">'w_over_pi'</span>, <span class="string">'H_mag'</span>, <span class="string">'Near_0 (block)'</span>, <span class="string">'Near_1 (pass)'</span>});
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">Measured passband edge: wp = 0.3702*pi rad/sample
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Lab S-6:2.1 Design Two Lowpass Filters windowed filter - Measuring stop 
+% band and pass band edges 
+clear; clc; close all;
+
+%% 2.1 Setup: filter specs
+M   = 30;            % filter order
+w_c = 0.4*pi;        % cutoff freq
+n   = 0:M;           % "n index" vector
+nsh = n - M/2;       % shifted index, centers the sinc
+
+%% 2.1 Setup: ideal (rectangular window) filter coefficients
+h_d_n = sin(w_c*nsh)./(pi*nsh);   % ideal coefficients
+h_d_n(nsh==0) = w_c/pi;           % fix the divide by zero
+
+% rectangular window: h_d_n alone is the filter
+
+%% 2.1 Setup: frequency response of the rectangular window filter
+w = linspace(0, pi, 10000);       % test frequency vector
+H = freqz(h_d_n, 1, w);          % complex response 
+H_mag = abs(H);                   % magnitude |H|
+
+%% 2.1(a) Rectangular window: passband edge (delta_p = 0.1)
+d = 0.1;                          % tolerance
+
+T = checkNearZeroOrOne(w, H_mag, d);
+idx_p = find(T.("Near_1 (pass)") == "no", 1);   % first row that fails for 
+                                                    ... the passband 
+wp_over_pi_pass = T.w_over_pi(idx_p - 1);         % last row that passes for 
+                                                    ... the passband
+
+fprintf('Measured passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi_pass);
+
+%% 2.1(b) Rectangular window: stopband edge (delta = 0.1)
+% same tolerance d and table T
+
+idx_s = find(T.("Near_0 (block)") == "no", 1, 'last');  % last row that is not blocked
+ws_over_pi = T.w_over_pi(idx_s + 1);                    % next row: stopband starts
+fprintf('Measured stopband edge: ws = %.4f*pi rad/sample\n', ws_over_pi);
+
+%% 2.1(a)-(b) Plot: rectangular window passband and stopband edges
+% The plot shows the magnitude response for the rectangular-window lowpass 
+% filter (M = 30, wc = 0.4π). The passband edge was measured as ωp ≈ 0.3702π 
+% and the stopband edge as ωs ≈ 0.4297π, giving a transition width of 
+% Δω ≈ 0.0595π. 
+
+figure;
+plot(w/pi, H_mag); hold on; grid on;
+yline(1.1, 'REPLACE_WITH_DASH_DASHr'); yline(0.9, 'REPLACE_WITH_DASH_DASHr');       % 1 ± 0.1 band
+yline(0.1, 'REPLACE_WITH_DASH_DASHm');                          % stopband limit
+xline(wp_over_pi_pass, ':k', '\omega_p'); xline(ws_over_pi, ':k', '\omega_s');  % measured edges
+xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
+title('Rectangular window: passband and stopband edges (\delta = 0.1)');
+
+%% 2.1(c)-(d) Setup: Hamming window filter
+ham = 0.54 - 0.46*cos(2*pi*n/M);  % Hamming window, length M+1
+h_ham_n = h_d_n .* ham;           % windowed coefficients
+
+H_ham = freqz(h_ham_n, 1, w);    % complex response
+H_mag_h = abs(H_ham);             % magnitude |H|
+
+%% 2.1(c) Hamming window: passband edge (delta_p = 0.01)
+d_h = 0.01;                       % tolerance
+
+T_h = checkNearZeroOrOne(w, H_mag_h, d_h);
+idx_p_h = find(T_h.("Near_1 (pass)") == "no", 1);   % first row that fails for
+                                                        ... the passband
+wp_over_pi_ham = T_h.w_over_pi(idx_p_h - 1);          % last row that passes for
+                                                        ... the passband
+
+fprintf('Measured Hamming passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi_ham);
+
+%% 2.1(d) Hamming window: stopband edge (delta = 0.01)
+% same tolerance d_h and table T_h
+
+idx_s_h = find(T_h.("Near_0 (block)") == "no", 1, 'last');  % last row that is not blocked
+ws_over_pi_ham = T_h.w_over_pi(idx_s_h + 1);                % next row: stopband starts
+fprintf('Measured Hamming stopband edge: ws = %.4f*pi rad/sample\n', ws_over_pi_ham);
+
+%% 2.1(c)-(d) Plot: Hamming window passband and stopband edges
+% The plot shows the magnitude response for the Hamming-window lowpass
+% filter (M = 30, wc = 0.4π). The passband edge was measured as ωp ≈ 0.3007π
+% and the stopband edge as ωs ≈ 0.4993π, giving a transition width of
+% Δω ≈ 0.1986π.
+
+figure;
+plot(w/pi, H_mag_h); hold on; grid on;
+yline(1.01, 'REPLACE_WITH_DASH_DASHr'); yline(0.99, 'REPLACE_WITH_DASH_DASHr');     % 1 ± 0.01 band
+yline(0.01, 'REPLACE_WITH_DASH_DASHm');                         % stopband limit
+xline(wp_over_pi_ham, ':k', '\omega_p'); xline(ws_over_pi_ham, ':k', '\omega_s');  % measured edges
+xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
+title('Hamming window: passband and stopband edges (\delta = 0.01)');
+
+%% 2.1(e) Is the cutoff frequency halfway between wp and ws?
+midway = (wp_over_pi_pass + ws_over_pi)/2;
+
+if abs(midway - w_c/pi) < 1e-3          % within a tolerance 
+    fprintf('Rectangular: the cutoff is midway between the passband and stopband edges\n');
+else
+    fprintf('Rectangular: the cutoff is not midway between the passband and stopband edges\n');
+end
+
+% same check for the Hamming window
+midway_h = (wp_over_pi_ham + ws_over_pi_ham)/2;
+
+if abs(midway_h - w_c/pi) < 1e-3        % within a tolerance
+    fprintf('Hamming: the cutoff is midway between the passband and stopband edges\n');
+else
+    fprintf('Hamming: the cutoff is not midway between the passband and stopband edges\n');
+end
+
+%% Local function: measure passband and stopband edges
+function T = checkNearZeroOrOne(w, H_mag, param)
+w     = w(:);                     % column vectors
+H_mag = H_mag(:);
+
+isZero = H_mag < param;           % blocked
+isOne  = abs(H_mag - 1) < param;  % passed
+
+labels   = ["no", "yes"];
+NearZero = labels(isZero + 1)';
+NearOne  = labels(isOne + 1)';
+
+% storing the yes or no for if the var is near zero or one respectively 
+T = table(w/pi, H_mag, NearZero, NearOne, ...
+    'VariableNames', {'w_over_pi', 'H_mag', 'Near_0 (block)', 'Near_1 (pass)'});
+end
+
+
+
+##### SOURCE END #####
+-->
+</body>
+</html>

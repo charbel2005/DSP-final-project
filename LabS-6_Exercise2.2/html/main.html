@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>main</title>
+<meta name="generator" content="MATLAB 26.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-02">
+<meta name="DC.source" content="main.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">Lab S-6: Transition Zone of the LPF - Section 2.2</a>
+</li>
+<li>
+<a href="#2">2.2(a) Transition widths</a>
+</li>
+<li>
+<a href="#3">2.2(b) Ripple sizes</a>
+</li>
+<li>
+<a href="#4">2.2(c) Hamming, M = 60</a>
+</li>
+<li>
+<a href="#5">2.2(d) Transition width vs. filter length</a>
+</li>
+</ul>
+</div>
+<h2 id="1">Lab S-6: Transition Zone of the LPF - Section 2.2</h2>
+<pre class="codeinput">ww = 0:pi/20000:pi;                                 <span class="comment">% omega-hat from 0 to pi</span>
+pb = @(H,d) ww(find(abs(H-1) &gt; d, 1) - 1);          <span class="comment">% passband edge</span>
+sb = @(H,d) ww(find(H &gt; d, 1, <span class="string">'last'</span>) + 1);         <span class="comment">% stopband edge</span>
+
+rect = fir1(30, 0.4, rectwin(31), <span class="string">'noscale'</span>);       <span class="comment">% 2.1 rectangular, M = 30</span>
+ham  = fir1(30, 0.4, hamming(31), <span class="string">'noscale'</span>);       <span class="comment">% 2.1 Hamming, M = 30</span>
+Hr   = abs(freqz(rect, 1, ww));
+Hh   = abs(freqz(ham,  1, ww));
+</pre>
+<h2 id="2">2.2(a) Transition widths</h2>
+<pre class="codeinput">dw_r = sb(Hr, 0.1)  - pb(Hr, 0.1);                  <span class="comment">% rectangular</span>
+dw_h = sb(Hh, 0.01) - pb(Hh, 0.01);                  <span class="comment">% Hamming, ~0.624 rad</span>
+</pre>
+<h2 id="3">2.2(b) Ripple sizes</h2>
+<pre class="codeinput">ripple_r = max(Hr) - 1;                             <span class="comment">% narrow transition, big ripple</span>
+ripple_h = max(Hh) - 1;                             <span class="comment">% wide transition, small ripple</span>
+<span class="comment">% Comment: "when comparing two M th order filters, the one with a smaller</span>
+<span class="comment">% transition width will have larger ripples." -&gt; True</span>
+
+fprintf(<span class="string">'2.2(a) Transition width: rectangular = %.4f rad, Hamming = %.4f rad\n'</span>, dw_r, dw_h);
+fprintf(<span class="string">'2.2(b) Passband ripple:   rectangular = %.4f,     Hamming = %.4f\n'</span>, ripple_r, ripple_h);
+</pre>
+<pre class="codeoutput">2.2(a) Transition width: rectangular = 0.1868 rad, Hamming = 0.6238 rad
+2.2(b) Passband ripple:   rectangular = 0.0938,     Hamming = 0.0019
+</pre>
+<h2 id="4">2.2(c) Hamming, M = 60</h2>
+<pre class="codeinput">ham60 = fir1(60, 0.4, hamming(61), <span class="string">'noscale'</span>);      <span class="comment">% 2.2(c) Hamming, M = 60</span>
+Hh60  = abs(freqz(ham60, 1, ww));
+wp60  = pb(Hh60, 0.01);                              <span class="comment">% ~1.101 rad</span>
+ws60  = sb(Hh60, 0.01);                              <span class="comment">% ~1.413 rad</span>
+dw_60 = ws60 - wp60;                                <span class="comment">% ~0.312 rad</span>
+fprintf(<span class="string">'2.2(c) Hamming M = 60: wp = %.4f rad, ws = %.4f rad, width = %.4f rad\n'</span>, wp60, ws60, dw_60);
+</pre>
+<pre class="codeoutput">2.2(c) Hamming M = 60: wp = 1.1007 rad, ws = 1.4126 rad, width = 0.3120 rad
+</pre>
+<h2 id="5">2.2(d) Transition width vs. filter length</h2>
+<pre class="codeinput">L30 = 31;  L60 = 61;                                <span class="comment">% L = M + 1</span>
+ratio = dw_h / dw_60;                                <span class="comment">% ~2.0 -&gt; doubling order halves width</span>
+C30   = dw_h  * L30;                                 <span class="comment">% ~19.3</span>
+C60   = dw_60 * L60;                                 <span class="comment">% ~19.0</span>
+C     = mean([C30 C60]);                             <span class="comment">% ~19.2 rad</span>
+C_over_pi = C / pi;                                  <span class="comment">% ~6.1 -&gt; C &asymp; 6.1*pi</span>
+fprintf(<span class="string">'2.2(d) Width ratio M=30/M=60 = %.3f, C = %.2f rad = %.2f*pi\n'</span>, ratio, C, C_over_pi);
+
+<span class="comment">% plotting both Hamming responses</span>
+figure;
+plot(ww, Hh, ww, Hh60, <span class="string">'LineWidth'</span>, 1.2); grid <span class="string">on</span>;
+xlabel(<span class="string">'\omega-hat (rad)'</span>); ylabel(<span class="string">'|H(e^{j\omega})|'</span>);
+legend(<span class="string">'Hamming, M = 30'</span>, <span class="string">'Hamming, M = 60'</span>);
+title(<span class="string">'Transition width halves when the order doubles'</span>);
+
+<span class="comment">% When the order doubles from M = 30 to M = 60 the transition width is cut in half, from about</span>
+<span class="comment">% 0.624 rad to 0.312 rad. Since dw gets smaller by the same factor that L</span>
+<span class="comment">% gets larger, dw is inversely proportional to L as shown in dw = C/L.</span>
+<span class="comment">% 31*0.624 = 19.3 and 61*0.312 = 19.0. So C is about 19, which is</span>
+<span class="comment">% about 6.1*pi, for a Hamming window with delta = 0.01.</span>
+</pre>
+<pre class="codeoutput">2.2(d) Width ratio M=30/M=60 = 1.999, C = 19.18 rad = 6.11*pi
+</pre>
+<img vspace="5" hspace="5" src="main_01.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Lab S-6: Transition Zone of the LPF - Section 2.2
+ww = 0:pi/20000:pi;                                 % omega-hat from 0 to pi
+pb = @(H,d) ww(find(abs(H-1) > d, 1) - 1);          % passband edge
+sb = @(H,d) ww(find(H > d, 1, 'last') + 1);         % stopband edge
+
+rect = fir1(30, 0.4, rectwin(31), 'noscale');       % 2.1 rectangular, M = 30
+ham  = fir1(30, 0.4, hamming(31), 'noscale');       % 2.1 Hamming, M = 30
+Hr   = abs(freqz(rect, 1, ww));
+Hh   = abs(freqz(ham,  1, ww));
+
+%% 2.2(a) Transition widths
+dw_r = sb(Hr, 0.1)  - pb(Hr, 0.1);                  % rectangular
+dw_h = sb(Hh, 0.01) - pb(Hh, 0.01);                  % Hamming, ~0.624 rad
+
+%% 2.2(b) Ripple sizes
+ripple_r = max(Hr) - 1;                             % narrow transition, big ripple
+ripple_h = max(Hh) - 1;                             % wide transition, small ripple
+% Comment: "when comparing two M th order filters, the one with a smaller
+% transition width will have larger ripples." -> True
+
+fprintf('2.2(a) Transition width: rectangular = %.4f rad, Hamming = %.4f rad\n', dw_r, dw_h);
+fprintf('2.2(b) Passband ripple:   rectangular = %.4f,     Hamming = %.4f\n', ripple_r, ripple_h);
+
+%% 2.2(c) Hamming, M = 60
+ham60 = fir1(60, 0.4, hamming(61), 'noscale');      % 2.2(c) Hamming, M = 60
+Hh60  = abs(freqz(ham60, 1, ww));
+wp60  = pb(Hh60, 0.01);                              % ~1.101 rad
+ws60  = sb(Hh60, 0.01);                              % ~1.413 rad
+dw_60 = ws60 - wp60;                                % ~0.312 rad
+fprintf('2.2(c) Hamming M = 60: wp = %.4f rad, ws = %.4f rad, width = %.4f rad\n', wp60, ws60, dw_60);
+
+%% 2.2(d) Transition width vs. filter length
+L30 = 31;  L60 = 61;                                % L = M + 1
+ratio = dw_h / dw_60;                                % ~2.0 -> doubling order halves width
+C30   = dw_h  * L30;                                 % ~19.3
+C60   = dw_60 * L60;                                 % ~19.0
+C     = mean([C30 C60]);                             % ~19.2 rad
+C_over_pi = C / pi;                                  % ~6.1 -> C ≈ 6.1*pi
+fprintf('2.2(d) Width ratio M=30/M=60 = %.3f, C = %.2f rad = %.2f*pi\n', ratio, C, C_over_pi);
+
+% plotting both Hamming responses
+figure;
+plot(ww, Hh, ww, Hh60, 'LineWidth', 1.2); grid on;
+xlabel('\omega-hat (rad)'); ylabel('|H(e^{j\omega})|');
+legend('Hamming, M = 30', 'Hamming, M = 60');
+title('Transition width halves when the order doubles');
+
+% When the order doubles from M = 30 to M = 60 the transition width is cut in half, from about
+% 0.624 rad to 0.312 rad. Since dw gets smaller by the same factor that L
+% gets larger, dw is inversely proportional to L as shown in dw = C/L.
+% 31*0.624 = 19.3 and 61*0.312 = 19.0. So C is about 19, which is
+% about 6.1*pi, for a Hamming window with delta = 0.01.
+
+##### SOURCE END #####
+-->
+</body>
+</html>

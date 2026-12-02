@@ -1,5 +1,7 @@
 %%  Final Project: FIR Filter Design - Section 2.1: Design Two Lowpass Filters
 
+% USES FILTERDESIGN MATLAB GUI
+
 %% Setup: get the filter coefficients
 % Export the filters from the filterdesign GUI (M = 30, wc = 0.4*pi), name them
 % rect (Rectangular) and ham (Hamming) in the workspace before running this.

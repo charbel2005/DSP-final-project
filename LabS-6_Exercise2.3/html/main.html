@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>main</title>
+<meta name="generator" content="MATLAB 26.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-02">
+<meta name="DC.source" content="main.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">Lab S-6 2.3:Design FIR Filter to Meet Given Specs</a>
+</li>
+<li>
+<a href="#2">2.3(a) Ideal LPF and spec template</a>
+</li>
+<li>
+<a href="#3">2.3(b) Predicting filter length using dw = C/L from 2.2(d)</a>
+</li>
+<li>
+<a href="#4">2.3(c) Designing the Hamming LPF and checking the specs</a>
+</li>
+</ul>
+</div>
+<h2 id="1">Lab S-6 2.3:Design FIR Filter to Meet Given Specs</h2>
+<pre class="codeinput">wp = 0.68; ws = 0.72; dp = 0.01; ds = 0.01;   <span class="comment">% specs (units of pi)</span>
+wc = (wp + ws)/2;                             <span class="comment">% cutoff = 0.70</span>
+</pre>
+<h2 id="2">2.3(a) Ideal LPF and spec template</h2>
+<pre class="codeinput">figure; hold <span class="string">on</span>
+plot([0 wc wc 1], [1 1 0 0], <span class="string">'r'</span>, <span class="string">'LineWidth'</span>, 2)            <span class="comment">% ideal LPF</span>
+plot([0 wp wp], [1-dp 1-dp 0], <span class="string">'r--'</span>)                        <span class="comment">% passband lower limit</span>
+plot([0 ws ws 1], [1+dp 1+dp ds ds], <span class="string">'r--'</span>)                  <span class="comment">% upper limits</span>
+xline(wp, <span class="string">':'</span>, <span class="string">'\omega_p'</span>); xline(ws, <span class="string">':'</span>, <span class="string">'\omega_s'</span>);
+xlabel(<span class="string">'\omega / \pi'</span>); ylabel(<span class="string">'|H|'</span>); axis([0 1 -0.05 1.15]); grid <span class="string">on</span>
+title(<span class="string">'Ideal LPF and spec template'</span>)
+legend(<span class="string">'Ideal LPF'</span>, <span class="string">'Template'</span>)
+</pre>
+<img vspace="5" hspace="5" src="main_01.png" alt=""> <h2 id="3">2.3(b) Predicting filter length using dw = C/L from 2.2(d)</h2>
+<pre class="codeinput">C  = 19.2;                  <span class="comment">% from 2.2(d)</span>
+dw = (ws - wp)*pi;          <span class="comment">% transition width = 0.04*pi rad</span>
+L  = ceil(C/dw);            <span class="comment">% L = 153</span>
+M  = L - 1;                 <span class="comment">% M = 152</span>
+fprintf(<span class="string">'2.3(b) Predicted length L = %d (M = %d)\n'</span>, L, M);
+</pre>
+<pre class="codeoutput">2.3(b) Predicted length L = 153 (M = 152)
+</pre>
+<h2 id="4">2.3(c) Designing the Hamming LPF and checking the specs</h2>
+<pre class="codeinput">h = fir1(M, wc, hamming(L), <span class="string">'noscale'</span>);
+ww = 0:pi/20000:pi;
+H = abs(freqz(h, 1, ww));
+
+pass_err = max(abs(H(ww &lt;= wp*pi) - 1));   <span class="comment">% ~0.0083</span>
+stop_err = max(H(ww &gt;= ws*pi));          <span class="comment">% ~0.0084</span>
+meets_spec = pass_err &lt;= dp &amp;&amp; stop_err &lt;= ds;   <span class="comment">% 1 = meets specs</span>
+fprintf(<span class="string">'2.3(c) Passband error = %.4f, stopband error = %.4f (spec 0.01)\n'</span>, pass_err, stop_err);
+<span class="keyword">if</span> meets_spec, fprintf(<span class="string">'       The M = %d filter meets the specs\n'</span>, M);
+<span class="keyword">else</span>, fprintf(<span class="string">'       The M = %d filter does NOT meet the specs\n'</span>, M); <span class="keyword">end</span>
+
+figure; hold <span class="string">on</span>
+plot(ww/pi, H, <span class="string">'b'</span>)
+plot([0 wp wp], [1-dp 1-dp 0], <span class="string">'r--'</span>)
+plot([0 ws ws 1], [1+dp 1+dp ds ds], <span class="string">'r--'</span>)
+xlabel(<span class="string">'\omega / \pi'</span>); ylabel(<span class="string">'|H|'</span>); axis([0 1 -0.05 1.15]); grid <span class="string">on</span>
+title(<span class="string">'Hamming LPF, M = 152'</span>)
+legend(<span class="string">'Hamming LPF'</span>, <span class="string">'Template'</span>)
+</pre>
+<pre class="codeoutput">2.3(c) Passband error = 0.0083, stopband error = 0.0084 (spec 0.01)
+       The M = 152 filter meets the specs
+</pre>
+<img vspace="5" hspace="5" src="main_02.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Lab S-6 2.3:Design FIR Filter to Meet Given Specs
+wp = 0.68; ws = 0.72; dp = 0.01; ds = 0.01;   % specs (units of pi)
+wc = (wp + ws)/2;                             % cutoff = 0.70
+
+%% 2.3(a) Ideal LPF and spec template
+figure; hold on
+plot([0 wc wc 1], [1 1 0 0], 'r', 'LineWidth', 2)            % ideal LPF
+plot([0 wp wp], [1-dp 1-dp 0], 'rREPLACE_WITH_DASH_DASH')                        % passband lower limit
+plot([0 ws ws 1], [1+dp 1+dp ds ds], 'rREPLACE_WITH_DASH_DASH')                  % upper limits
+xline(wp, ':', '\omega_p'); xline(ws, ':', '\omega_s');
+xlabel('\omega / \pi'); ylabel('|H|'); axis([0 1 -0.05 1.15]); grid on
+title('Ideal LPF and spec template')
+legend('Ideal LPF', 'Template')
+
+%% 2.3(b) Predicting filter length using dw = C/L from 2.2(d)
+C  = 19.2;                  % from 2.2(d)
+dw = (ws - wp)*pi;          % transition width = 0.04*pi rad
+L  = ceil(C/dw);            % L = 153
+M  = L - 1;                 % M = 152
+fprintf('2.3(b) Predicted length L = %d (M = %d)\n', L, M);
+
+%% 2.3(c) Designing the Hamming LPF and checking the specs
+h = fir1(M, wc, hamming(L), 'noscale');
+ww = 0:pi/20000:pi;
+H = abs(freqz(h, 1, ww));
+
+pass_err = max(abs(H(ww <= wp*pi) - 1));   % ~0.0083
+stop_err = max(H(ww >= ws*pi));          % ~0.0084
+meets_spec = pass_err <= dp && stop_err <= ds;   % 1 = meets specs
+fprintf('2.3(c) Passband error = %.4f, stopband error = %.4f (spec 0.01)\n', pass_err, stop_err);
+if meets_spec, fprintf('       The M = %d filter meets the specs\n', M);
+else, fprintf('       The M = %d filter does NOT meet the specs\n', M); end
+
+figure; hold on
+plot(ww/pi, H, 'b')
+plot([0 wp wp], [1-dp 1-dp 0], 'rREPLACE_WITH_DASH_DASH')
+plot([0 ws ws 1], [1+dp 1+dp ds ds], 'rREPLACE_WITH_DASH_DASH')
+xlabel('\omega / \pi'); ylabel('|H|'); axis([0 1 -0.05 1.15]); grid on
+title('Hamming LPF, M = 152')
+legend('Hamming LPF', 'Template')
+##### SOURCE END #####
+-->
+</body>
+</html>
