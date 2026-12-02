@@ -4,7 +4,7 @@ clear; clc; close all;
 
 %% Filter specs
 M   = 30;            % filter order
-w_c = 0.4*pi;        % cutoff freq  (check: handout said 0.5*pi?)
+w_c = 0.4*pi;        % cutoff freq
 n   = 0:M;           % "n index" vector
 nsh = n - M/2;       % shifted index, centers the sinc
 
@@ -22,7 +22,7 @@ H_mag = abs(H);                   % magnitude |H|
 %% Pass / block check for pass band
 d = 0.1;                          % tolerance
 
-T = checkNearZeroOrOne(w, H_mag, 0.1);
+T = checkNearZeroOrOne(w, H_mag, d);
 idx_p = find(T.("Near_1 (pass)") == "no", 1);   % first row that fails for 
                                                     ... the passband 
 wp_over_pi_pass = T.w_over_pi(idx_p - 1);         % last row that passes for 
@@ -47,8 +47,9 @@ figure;
 plot(w/pi, H_mag); hold on; grid on;
 yline(1.1, '--r'); yline(0.9, '--r');       % 1 ± 0.1 band
 yline(0.1, '--m');                          % stopband limit
+xline(wp_over_pi_pass, ':k', '\omega_p'); xline(ws_over_pi, ':k', '\omega_s');  % measured edges
 xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
-title('Rectangular window: passband edge (\delta_p = 0.1)');
+title('Rectangular window: passband and stopband edges (\delta = 0.1)');
 
 %% Hamming window filter (for 2.1c and 2.1d)
 ham = 0.54 - 0.46*cos(2*pi*n/M);  % Hamming window, length M+1
@@ -85,25 +86,26 @@ figure;
 plot(w/pi, H_mag_h); hold on; grid on;
 yline(1.01, '--r'); yline(0.99, '--r');     % 1 ± 0.01 band
 yline(0.01, '--m');                         % stopband limit
+xline(wp_over_pi_ham, ':k', '\omega_p'); xline(ws_over_pi_ham, ':k', '\omega_s');  % measured edges
 xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
-title('Hamming window: passband edge (\delta_p = 0.01)');
+title('Hamming window: passband and stopband edges (\delta = 0.01)');
 
 %% Question (e): is the cutoff frequency halfway between wp and ws?
 midway = (wp_over_pi_pass + ws_over_pi)/2;
 
 if abs(midway - w_c/pi) < 1e-3          % within a tolerance 
-    fprintf('The cutoff is midway between the passband and stopband edges');
+    fprintf('Rectangular: the cutoff is midway between the passband and stopband edges\n');
 else
-    fprintf('The cutoff is not midway between the passband and stopband edges');
+    fprintf('Rectangular: the cutoff is not midway between the passband and stopband edges\n');
 end
 
 % same check for the Hamming window
 midway_h = (wp_over_pi_ham + ws_over_pi_ham)/2;
 
 if abs(midway_h - w_c/pi) < 1e-3        % within a tolerance
-    fprintf('\nHamming: the cutoff is midway between the passband and stopband edges\n');
+    fprintf('Hamming: the cutoff is midway between the passband and stopband edges\n');
 else
-    fprintf('\nHamming: the cutoff is not midway between the passband and stopband edges\n');
+    fprintf('Hamming: the cutoff is not midway between the passband and stopband edges\n');
 end
 
 %% Function to measure pass band and stop band edges 

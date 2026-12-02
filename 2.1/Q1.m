@@ -1,10 +1,11 @@
 %%  Final Project: FIR Filter Design - Section 2.1: Design Two Lowpass Filters
 
 %% Setup: get the filter coefficients
-% Export the filters from filterDesigner, name them rect
-% (Rectangular) and rect (Hamming) in the workspace before running this.
+% Export the filters from the filterdesign GUI (M = 30, wc = 0.4*pi), name them
+% rect (Rectangular) and ham (Hamming) in the workspace before running this.
 
 % Frequency response on a very fine grid (this is what makes zooming precise)
+wc = 0.4; % cutoff, in units of pi
 ww = 0 : pi/20000 : pi; % omega-hat from 0 to pi
 Hr = abs(freqz(rect, 1, ww)); % |H| for rectangular  (or freekz(rect,1,ww))
 Hh = abs(freqz(ham, 1, ww)); % |H| for Hamming      (or freekz(ham,1,ww))

@@ -16,12 +16,16 @@ dw_h = sb(Hh, 0.01) - pb(Hh, 0.01);                  % Hamming, ~0.624 rad
 ripple_r = max(Hr) - 1;                             % narrow transition, big ripple
 ripple_h = max(Hh) - 1;                             % wide transition, small ripple
 
+fprintf('2.2(a) Transition width: rectangular = %.4f rad, Hamming = %.4f rad\n', dw_r, dw_h);
+fprintf('2.2(b) Passband ripple:   rectangular = %.4f,     Hamming = %.4f\n', ripple_r, ripple_h);
+
 %% 2.2(c) Hamming, M = 60
 ham60 = fir1(60, 0.4, hamming(61), 'noscale');      % 2.2(c) Hamming, M = 60
 Hh60  = abs(freqz(ham60, 1, ww));
 wp60  = pb(Hh60, 0.01);                              % ~1.101 rad
 ws60  = sb(Hh60, 0.01);                              % ~1.413 rad
 dw_60 = ws60 - wp60;                                % ~0.312 rad
+fprintf('2.2(c) Hamming M = 60: wp = %.4f rad, ws = %.4f rad, width = %.4f rad\n', wp60, ws60, dw_60);
 
 %% 2.2(d) Transition width vs. filter length
 L30 = 31;  L60 = 61;                                % L = M + 1
@@ -30,6 +34,7 @@ C30   = dw_h  * L30;                                 % ~19.3
 C60   = dw_60 * L60;                                 % ~19.0
 C     = mean([C30 C60]);                             % ~19.2 rad
 C_over_pi = C / pi;                                  % ~6.1 -> C ≈ 6.1*pi
+fprintf('2.2(d) Width ratio M=30/M=60 = %.3f, C = %.2f rad = %.2f*pi\n', ratio, C, C_over_pi);
 
 % plotting both Hamming responses
 figure;
