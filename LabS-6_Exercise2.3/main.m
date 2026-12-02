@@ -1,4 +1,4 @@
-%% Final Project 2.3 - Design FIR Filter to Meet Given Specs
+%% Lab S-6 2.3:Design FIR Filter to Meet Given Specs
 wp = 0.68; ws = 0.72; dp = 0.01; ds = 0.01;   % specs (units of pi)
 wc = (wp + ws)/2;                             % cutoff = 0.70
 

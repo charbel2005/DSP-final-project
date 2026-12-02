@@ -1,5 +1,5 @@
-%% 2.1a, 2.1b, 2.1c, 2.1d, 2.1e, - Designing rectangular and Hamming 
-% windowed filter - Measuring stop band and pass band edges 
+%% Lab S-6:2.1 Design Two Lowpass Filters windowed filter - Measuring stop 
+% band and pass band edges 
 clear; clc; close all;
 
 %% 2.1 Setup: filter specs

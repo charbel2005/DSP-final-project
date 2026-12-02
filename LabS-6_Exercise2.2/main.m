@@ -1,4 +1,4 @@
-%% Final Project: Transition Zone of the LPF - Section 2.2
+%% Lab S-6: Transition Zone of the LPF - Section 2.2
 ww = 0:pi/20000:pi;                                 % omega-hat from 0 to pi
 pb = @(H,d) ww(find(abs(H-1) > d, 1) - 1);          % passband edge
 sb = @(H,d) ww(find(H > d, 1, 'last') + 1);         % stopband edge
