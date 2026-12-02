@@ -2,24 +2,24 @@
 % windowed filter - Measuring stop band and pass band edges 
 clear; clc; close all;
 
-%% Filter specs
+%% 2.1 Setup: filter specs
 M   = 30;            % filter order
 w_c = 0.4*pi;        % cutoff freq
 n   = 0:M;           % "n index" vector
 nsh = n - M/2;       % shifted index, centers the sinc
 
-%% Filter coefficients
+%% 2.1 Setup: ideal (rectangular window) filter coefficients
 h_d_n = sin(w_c*nsh)./(pi*nsh);   % ideal coefficients
 h_d_n(nsh==0) = w_c/pi;           % fix the divide by zero
 
 % rectangular window: h_d_n alone is the filter
 
-%% Frequency response
+%% 2.1 Setup: frequency response of the rectangular window filter
 w = linspace(0, pi, 10000);       % test frequency vector
 H = freqz(h_d_n, 1, w);          % complex response 
 H_mag = abs(H);                   % magnitude |H|
 
-%% Pass / block check for pass band
+%% 2.1(a) Rectangular window: passband edge (delta_p = 0.1)
 d = 0.1;                          % tolerance
 
 T = checkNearZeroOrOne(w, H_mag, d);
@@ -30,14 +30,14 @@ wp_over_pi_pass = T.w_over_pi(idx_p - 1);         % last row that passes for
 
 fprintf('Measured passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi_pass);
 
-%% Pass / block check for stop band
+%% 2.1(b) Rectangular window: stopband edge (delta = 0.1)
 % same tolerance d and table T
 
 idx_s = find(T.("Near_0 (block)") == "no", 1, 'last');  % last row that is not blocked
 ws_over_pi = T.w_over_pi(idx_s + 1);                    % next row: stopband starts
 fprintf('Measured stopband edge: ws = %.4f*pi rad/sample\n', ws_over_pi);
 
-%% Plots
+%% 2.1(a)-(b) Plot: rectangular window passband and stopband edges
 % The plot shows the magnitude response for the rectangular-window lowpass 
 % filter (M = 30, wc = 0.4π). The passband edge was measured as ωp ≈ 0.3702π 
 % and the stopband edge as ωs ≈ 0.4297π, giving a transition width of 
@@ -51,14 +51,14 @@ xline(wp_over_pi_pass, ':k', '\omega_p'); xline(ws_over_pi, ':k', '\omega_s');  
 xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
 title('Rectangular window: passband and stopband edges (\delta = 0.1)');
 
-%% Hamming window filter (for 2.1c and 2.1d)
+%% 2.1(c)-(d) Setup: Hamming window filter
 ham = 0.54 - 0.46*cos(2*pi*n/M);  % Hamming window, length M+1
 h_ham_n = h_d_n .* ham;           % windowed coefficients
 
 H_ham = freqz(h_ham_n, 1, w);    % complex response
 H_mag_h = abs(H_ham);             % magnitude |H|
 
-%% Pass / block check for pass band (Hamming)
+%% 2.1(c) Hamming window: passband edge (delta_p = 0.01)
 d_h = 0.01;                       % tolerance
 
 T_h = checkNearZeroOrOne(w, H_mag_h, d_h);
@@ -69,14 +69,14 @@ wp_over_pi_ham = T_h.w_over_pi(idx_p_h - 1);          % last row that passes for
 
 fprintf('Measured Hamming passband edge: wp = %.4f*pi rad/sample\n', wp_over_pi_ham);
 
-%% Pass / block check for stop band (Hamming)
+%% 2.1(d) Hamming window: stopband edge (delta = 0.01)
 % same tolerance d_h and table T_h
 
 idx_s_h = find(T_h.("Near_0 (block)") == "no", 1, 'last');  % last row that is not blocked
 ws_over_pi_ham = T_h.w_over_pi(idx_s_h + 1);                % next row: stopband starts
 fprintf('Measured Hamming stopband edge: ws = %.4f*pi rad/sample\n', ws_over_pi_ham);
 
-%% Plots (Hamming)
+%% 2.1(c)-(d) Plot: Hamming window passband and stopband edges
 % The plot shows the magnitude response for the Hamming-window lowpass
 % filter (M = 30, wc = 0.4π). The passband edge was measured as ωp ≈ 0.3007π
 % and the stopband edge as ωs ≈ 0.4993π, giving a transition width of
@@ -90,7 +90,7 @@ xline(wp_over_pi_ham, ':k', '\omega_p'); xline(ws_over_pi_ham, ':k', '\omega_s')
 xlabel('\omega / \pi'); ylabel('|H(e^{j\omega})|');
 title('Hamming window: passband and stopband edges (\delta = 0.01)');
 
-%% Question (e): is the cutoff frequency halfway between wp and ws?
+%% 2.1(e) Is the cutoff frequency halfway between wp and ws?
 midway = (wp_over_pi_pass + ws_over_pi)/2;
 
 if abs(midway - w_c/pi) < 1e-3          % within a tolerance 
@@ -108,7 +108,7 @@ else
     fprintf('Hamming: the cutoff is not midway between the passband and stopband edges\n');
 end
 
-%% Function to measure pass band and stop band edges 
+%% Local function: measure passband and stopband edges
 function T = checkNearZeroOrOne(w, H_mag, param)
 w     = w(:);                     % column vectors
 H_mag = H_mag(:);
