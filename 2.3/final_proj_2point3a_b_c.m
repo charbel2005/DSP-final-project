@@ -16,5 +16,7 @@ plot(w/pi, abs(H), 'b', 'LineWidth', 1.5)   % truncated ideal sinc
 xline(wp, ':', '\omega_p'); xline(ws, ':', '\omega_s');
 xlabel('\omega / \pi'); ylabel('|H|'); axis([0 1 -0.05 1.15]); grid on
 title('Ideal LPF and spec template')
-legend('Ideal LPF', 'Template', '', 'Illustrative response') 
+legend('Ideal LPF', 'Template', '', 'Illustrative response')  
+
+
 
