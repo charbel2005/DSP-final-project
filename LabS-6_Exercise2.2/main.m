@@ -15,6 +15,8 @@ dw_h = sb(Hh, 0.01) - pb(Hh, 0.01);                  % Hamming, ~0.624 rad
 %% 2.2(b) Ripple sizes
 ripple_r = max(Hr) - 1;                             % narrow transition, big ripple
 ripple_h = max(Hh) - 1;                             % wide transition, small ripple
+% Comment: "when comparing two M th order filters, the one with a smaller
+% transition width will have larger ripples." -> True
 
 fprintf('2.2(a) Transition width: rectangular = %.4f rad, Hamming = %.4f rad\n', dw_r, dw_h);
 fprintf('2.2(b) Passband ripple:   rectangular = %.4f,     Hamming = %.4f\n', ripple_r, ripple_h);
@@ -42,3 +44,9 @@ plot(ww, Hh, ww, Hh60, 'LineWidth', 1.2); grid on;
 xlabel('\omega-hat (rad)'); ylabel('|H(e^{j\omega})|');
 legend('Hamming, M = 30', 'Hamming, M = 60');
 title('Transition width halves when the order doubles');
+
+% When the order doubles from M = 30 to M = 60 the transition width is cut in half, from about
+% 0.624 rad to 0.312 rad. Since dw gets smaller by the same factor that L
+% gets larger, dw is inversely proportional to L as shown in dw = C/L.
+% 31*0.624 = 19.3 and 61*0.312 = 19.0. So C is about 19, which is
+% about 6.1*pi, for a Hamming window with delta = 0.01.
