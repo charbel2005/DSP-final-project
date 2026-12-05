@@ -48,6 +48,6 @@ Repeat for `LabS-6_Exercise2.2`, `LabS-6_Exercise2.3`, and
 with no user input, prints its answers to the Command Window, and opens its
 figures.
  
-The three S-6 exercises finish in under a second each. `LabP-13_Exercise4`
-takes about XX s and plays audio through `soundsc`.
+The three S-6 exercises finish in under a second each. `LabP-13_Exercise4` 
+plays audio through `soundsc`.
  
